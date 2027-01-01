@@ -18,7 +18,7 @@ flowchart LR
     G --> I
 ```
 
-Milestone 1 covers the raw data, reference data, loading and integrity tests. The rest is planned.
+Built so far: everything up to the SQLite database and the data quality log. The rest is planned.
 
 ## Design decisions
 
@@ -28,5 +28,9 @@ Milestone 1 covers the raw data, reference data, loading and integrity tests. Th
 | Keep raw files in their published layout | A reviewer can compare them with the PDF line by line | Code must reshape them |
 | Derive the allowed error from rounding | A fixed tolerance would be too loose for the Group or too strict for small entities | Slightly more code than one constant |
 | Store facts and scenarios separately | Hypothetical numbers must never be mistaken for published ones | One more table |
+| Two severities of data check | A missing value is a mistake. Two reports disagreeing may be a genuine restatement, so a person should decide | Someone must read the warnings |
+| Keep both values when two reports print the same figure, and choose in a view | Nothing is lost, and the choice is visible in SQL | Queries must use the view, not the table |
+| Build in a temporary file, then swap it in | A failed build cannot damage the working database | None at this size |
+| Readers open the database read-only | The dashboard cannot change published figures | None |
 | SQLite | No server, one file, ordinary SQL | Not suited to many simultaneous writers |
 | Rebuild the database from CSV each time | The CSV files stay the only source of truth | None at this size |

@@ -26,3 +26,4 @@ jobs:
       - run: ruff format --check .
       - run: pytest
       - run: python scripts/verify_source_data.py
+      - run: python scripts/build_database.py

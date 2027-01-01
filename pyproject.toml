@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "treasuryiq"
-version = "0.1.0"
+version = "0.2.0"
 description = "Bank treasury liquidity analytics built on public disclosures"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -17,6 +17,9 @@ dev = ["pytest>=8,<10", "ruff>=0.6,<1"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+treasuryiq = ["schema.sql"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

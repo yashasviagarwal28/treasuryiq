@@ -8,6 +8,15 @@ ratios the rounding allows and ask whether the published ratio fits inside it.
 
 from dataclasses import dataclass
 
+# ratio: (numerator, denominator)
+RATIO_COMPONENTS = {
+    "lcr": ("hqla", "net_outflows"),
+    "nsfr": ("available_stable_funding", "required_stable_funding"),
+    "cet1_ratio": ("cet1_capital", "rwa"),
+    "tier1_ratio": ("tier1_capital", "rwa"),
+    "total_capital_ratio": ("total_capital", "rwa"),
+}
+
 # Guards against binary floating-point noise at the edge of a range.
 _EPSILON = 1e-9
 

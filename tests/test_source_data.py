@@ -3,7 +3,7 @@
 import pandas as pd
 import pytest
 
-from treasuryiq.reconcile import check_ratio
+from treasuryiq.reconcile import RATIO_COMPONENTS, check_ratio
 from treasuryiq.source_data import (
     INTERIM_GROUP_FILE,
     KM1_FILES,
@@ -13,18 +13,12 @@ from treasuryiq.source_data import (
     load_reference,
 )
 
-GROUP_RATIOS = [
-    ("lcr", "hqla", "net_outflows", 1),
-    ("nsfr", "available_stable_funding", "required_stable_funding", 1),
-    ("cet1_ratio", "cet1_capital", "rwa", 0.1),
-    ("tier1_ratio", "tier1_capital", "rwa", 0.1),
-    ("total_capital_ratio", "total_capital", "rwa", 0.1),
-]
-
 
 @pytest.mark.parametrize("filename", KM1_FILES)
-@pytest.mark.parametrize(("ratio", "top", "bottom", "step"), GROUP_RATIOS)
-def test_group_ratios_match_their_components(filename, ratio, top, bottom, step):
+@pytest.mark.parametrize("ratio", RATIO_COMPONENTS)
+def test_group_ratios_match_their_components(filename, ratio):
+    top, bottom = RATIO_COMPONENTS[ratio]
+    step = 1 if ratio in ("lcr", "nsfr") else 0.1
     table = load_group_table(filename)
     for date in table.columns:
         result = check_ratio(

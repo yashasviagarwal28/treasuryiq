@@ -5,17 +5,8 @@ Run from the project root:  python scripts/verify_source_data.py
 
 import sys
 
-from treasuryiq.reconcile import check_ratio
+from treasuryiq.reconcile import RATIO_COMPONENTS, check_ratio
 from treasuryiq.source_data import KM1_FILES, load_entity_table, load_group_table
-
-# ratio: (numerator, denominator, smallest printed step of the ratio)
-GROUP_RATIOS = {
-    "lcr": ("hqla", "net_outflows", 1),
-    "nsfr": ("available_stable_funding", "required_stable_funding", 1),
-    "cet1_ratio": ("cet1_capital", "rwa", 0.1),
-    "tier1_ratio": ("tier1_capital", "rwa", 0.1),
-    "total_capital_ratio": ("total_capital", "rwa", 0.1),
-}
 
 
 def main() -> int:
@@ -36,13 +27,13 @@ def main() -> int:
     for filename in KM1_FILES:
         table = load_group_table(filename)
         for date in table.columns:
-            for ratio, (top, bottom, step) in GROUP_RATIOS.items():
+            for ratio, (top, bottom) in RATIO_COMPONENTS.items():
                 result = check_ratio(
                     table.at[top, date],
                     table.at[bottom, date],
                     table.at[ratio, date],
                     amount_step=0.1,
-                    ratio_step=step,
+                    ratio_step=1 if ratio in ("lcr", "nsfr") else 0.1,
                 )
                 report("group", date, ratio, result)
 

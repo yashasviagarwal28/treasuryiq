@@ -16,7 +16,7 @@ A bank can be profitable and still fail if it runs out of cash. TreasuryIQ uses 
 | Milestone | Scope | State |
 |---|---|---|
 | 1 | Verified source data, provenance, integrity tests | Done |
-| 2 | ETL pipeline, validation rules, SQLite database | Planned |
+| 2 | ETL pipeline, validation rules, SQLite database | Done |
 | 3 | Historical analytics | Planned |
 | 4 | Liquidity stress engine | Planned |
 | 5 | Streamlit dashboard | Planned |
@@ -50,7 +50,25 @@ python -m pip install -e ".[dev]"
 
 pytest                                  # run the tests
 python scripts/verify_source_data.py    # print the reconciliation
+python scripts/build_database.py        # validate the data and build the database
 ```
+
+Then query it:
+
+```bash
+sqlite3 -readonly data/treasuryiq.db "
+  SELECT reporting_date, value FROM current_observations
+  WHERE entity_id = 'group' AND metric_id = 'lcr' ORDER BY reporting_date;"
+```
+
+## Data quality
+
+Every build runs 12 rules and stores the results in the database.
+
+| Severity | Meaning | What happens |
+|---|---|---|
+| Error | The number is missing, invalid, duplicated or has no source | The build stops and the previous database is kept |
+| Warning | Published figures disagree with each other | The build continues and the disagreement is recorded for a person to review |
 
 ## Layout
 
@@ -59,7 +77,7 @@ data/raw/         Published tables, transcribed in their original layout
 data/reference/   Sources, metric definitions, entity definitions
 docs/             Concepts, architecture, data dictionary
 scripts/          Command-line entry points
-src/treasuryiq/   Python package
+src/treasuryiq/   Python package: extract, validate, load
 tests/            Automated tests
 ```
 
