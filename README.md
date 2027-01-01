@@ -17,11 +17,23 @@ A bank can be profitable and still fail if it runs out of cash. TreasuryIQ uses 
 |---|---|---|
 | 1 | Verified source data, provenance, integrity tests | Done |
 | 2 | ETL pipeline, validation rules, SQLite database | Done |
-| 3 | Historical analytics | Planned |
+| 3 | Historical analytics and charts | Done |
 | 4 | Liquidity stress engine | Planned |
 | 5 | Streamlit dashboard | Planned |
 | 6 | Management report | Planned |
 | 7 | Screenshots and public deployment | Planned |
+
+## Findings so far
+
+Group figures, June 2025 to June 2026:
+
+- **The buffer grew, but the need for cash grew faster.** Liquid assets rose 5.2% to US$713.7bn while net cash outflows rose 10.1% to US$534.5bn, so the published LCR fell from 140% to 134%.
+- **Higher cash outflows were the largest driver.** They took about 19 points off the LCR. More liquid assets added 7 points and higher inflows added 6.
+- **NSFR shows the same pattern.** Stable funding grew 5.8% but the requirement grew 9.4%, and the ratio fell from 145% to 140%.
+
+Between December 2025 and June 2026, LCR fell at 6 of 10 operating entities. All ten stayed above 100%.
+
+This describes what moved, not why. The documents used here do not explain the drivers.
 
 ## The data
 
@@ -51,6 +63,7 @@ python -m pip install -e ".[dev]"
 pytest                                  # run the tests
 python scripts/verify_source_data.py    # print the reconciliation
 python scripts/build_database.py        # validate the data and build the database
+python scripts/analyse_history.py       # print findings, write reports/history.html
 ```
 
 Then query it:
@@ -77,7 +90,7 @@ data/raw/         Published tables, transcribed in their original layout
 data/reference/   Sources, metric definitions, entity definitions
 docs/             Concepts, architecture, data dictionary
 scripts/          Command-line entry points
-src/treasuryiq/   Python package: extract, validate, load
+src/treasuryiq/   Python package: extract, validate, load, analyse, chart
 tests/            Automated tests
 ```
 

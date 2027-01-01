@@ -54,6 +54,34 @@ Available stable funding weights each funding source by how likely it is to stay
 
 LCR looks at 30 days and NSFR looks at one year, so they should be read together.
 
+## What moved a ratio
+
+**Question it answers:** LCR fell by 6 points. Was that the buffer, the need for cash, or both?
+
+**Everyday version:** your savings went up, but your bills went up more. You want to know how much each one mattered.
+
+Change one part at a time and see what the ratio does. The catch is that the order matters a little: changing savings first gives a slightly different split from changing bills first. This project averages both orders, so neither part is favoured and nothing is left unexplained.
+
+```text
+Effect of liquid assets = change in HQLA x average of (1 / old net outflows, 1 / new net outflows)
+Effect of net outflows  = change in (1 / net outflows) x average of (old HQLA, new HQLA)
+```
+
+Group LCR, June 2025 to June 2026:
+
+| Driver | Change | Effect on LCR |
+|---|---|---|
+| Liquid assets | +US$35.6bn | +7.0 points |
+| Cash outflows | +US$70.7bn | -19.0 points |
+| Cash inflows | +US$21.7bn | +5.8 points |
+| **Total** | | **-6.1 points** |
+
+The total is -6.1 rather than the published -6 because it uses the underlying amounts, not the rounded ratios. The rows may not add exactly, because each is rounded.
+
+This is arithmetic, not cause. It shows which figure moved the ratio, not why that figure changed.
+
+**Points and percent.** A fall from 140% to 134% is 6 percentage **points**. It is also a 4.3 **percent** fall. The project always reports ratio changes in points.
+
 ## Capital ratios
 
 **Question they answer:** how large a loss could shareholders absorb before depositors are at risk?

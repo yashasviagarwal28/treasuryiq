@@ -18,7 +18,7 @@ flowchart LR
     G --> I
 ```
 
-Built so far: everything up to the SQLite database and the data quality log. The rest is planned.
+Built so far: everything up to historical analytics. The rest is planned.
 
 ## Design decisions
 
@@ -32,5 +32,7 @@ Built so far: everything up to the SQLite database and the data quality log. The
 | Keep both values when two reports print the same figure, and choose in a view | Nothing is lost, and the choice is visible in SQL | Queries must use the view, not the table |
 | Build in a temporary file, then swap it in | A failed build cannot damage the working database | None at this size |
 | Readers open the database read-only | The dashboard cannot change published figures | None |
+| Keep calculations in `analytics.py` and drawing in `charts.py` | Each can be tested alone, and the dashboard and report can share both | Two files to follow |
+| Test that chart titles are true | Titles state findings, which new data could make false | Titles need review each period |
 | SQLite | No server, one file, ordinary SQL | Not suited to many simultaneous writers |
 | Rebuild the database from CSV each time | The CSV files stay the only source of truth | None at this size |
