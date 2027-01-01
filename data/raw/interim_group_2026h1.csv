@@ -1,0 +1,12 @@
+page,table_ref,metric_id,unit,2026-06-30,2025-12-31
+71,Own funds,cet1_capital,usd_m,127692,132593
+71,Own funds,tier1_capital,usd_m,151344,153397
+71,Own funds,total_capital,usd_m,178776,182371
+6,Key financial metrics,rwa,usd_m,906417,888647
+70,Capital and liquidity adequacy metrics,cet1_ratio,pct,14.1,14.9
+70,Capital and liquidity adequacy metrics,tier1_ratio,pct,16.7,17.3
+70,Capital and liquidity adequacy metrics,total_capital_ratio,pct,19.7,20.5
+72,Leverage ratio,leverage_ratio,pct,4.9,5.3
+6,Key financial metrics,hqla,usd_m,713669,702123
+70,Capital and liquidity adequacy metrics,net_outflows,usd_bn,534.5,512.1
+70,Capital and liquidity adequacy metrics,lcr,pct,134,137

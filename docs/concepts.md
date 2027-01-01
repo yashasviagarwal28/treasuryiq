@@ -1,0 +1,84 @@
+# Treasury concepts
+
+## What a bank treasury does
+
+Customers can usually withdraw deposits at short notice, while mortgages and business loans are repaid over years. That mismatch is how banks make money and also how they run out of cash. Treasury manages the gap: it holds a buffer, plans funding, and steers capital.
+
+Two different problems are easy to confuse:
+
+- **Liquidity:** can the bank pay what is due today?
+- **Capital:** can the bank absorb losses?
+
+A bank can have plenty of one and too little of the other.
+
+## Liquidity coverage ratio (LCR)
+
+**Question it answers:** if a severe stress lasted 30 days, is there enough ready cash?
+
+**Everyday version:** you expect $500 of bills this month that your income will not cover, and you have $670 in savings. You are covered 1.34 times, or 134%.
+
+```text
+LCR = high-quality liquid assets / total net cash outflows over 30 days
+```
+
+| Part | Meaning |
+|---|---|
+| High-quality liquid assets (HQLA) | Cash, central bank reserves, and bonds that sell quickly with little loss |
+| Cash outflows | Money expected to leave. Each deposit type gets a run-off rate set by the regulator |
+| Cash inflows | Money expected to arrive, such as loan repayments. The amount counted is normally capped at 75% of outflows |
+| Net cash outflows | Outflows minus inflows |
+
+The usual minimum is 100%. The **surplus**, HQLA minus net outflows, shows the same thing in dollars.
+
+Worked example, Group at 30 June 2026:
+
+```text
+Net outflows = 740.1 - 205.6 = 534.5     (US$ billions)
+LCR          = 713.7 / 534.5 = 133.5%    (published as 134%)
+Surplus      = 713.7 - 534.5 = 179.2
+```
+
+**Why the business cares:** a low LCR is a warning sign. A very high one has a cost, because liquid assets usually earn less than loans.
+
+## Net stable funding ratio (NSFR)
+
+**Question it answers:** over a full year, are long-term assets paid for with money that will stay?
+
+**Everyday version:** buying a house with a credit card works until the bill arrives. NSFR checks that the bank is not doing that.
+
+```text
+NSFR = available stable funding / required stable funding
+```
+
+Available stable funding weights each funding source by how likely it is to stay. Required stable funding weights each asset by how hard it is to sell. The usual minimum is 100%.
+
+LCR looks at 30 days and NSFR looks at one year, so they should be read together.
+
+## Capital ratios
+
+**Question they answer:** how large a loss could shareholders absorb before depositors are at risk?
+
+```text
+CET1 ratio          = CET1 capital / risk-weighted assets
+Tier 1 ratio        = Tier 1 capital / risk-weighted assets
+Total capital ratio = total capital / risk-weighted assets
+Leverage ratio      = Tier 1 capital / total exposure, with no risk weights
+```
+
+Risk-weighted assets count risky loans more heavily than safe ones. The leverage ratio ignores those weights, so it acts as a backstop if the weights are wrong.
+
+Capital ratios are context in this project. The stress engine will change liquidity only.
+
+## Group and entity figures
+
+The Group LCR is not an average of the entity LCRs, and the entity amounts do not add up to the Group amount. Cash in one country cannot always be moved to another. HSBC therefore removes liquidity that is not freely transferable before calculating the Group ratio.
+
+At 30 June 2026 the entities held US$867bn of HQLA, while US$714bn counted towards the Group LCR (Interim Report 2026, p. 73).
+
+Entity LCRs follow local rules, except for the UAE branch, which uses the UK regulator's (PRA) basis. Entity NSFRs all use PRA rules. Compare entity LCRs with care.
+
+## Comparability
+
+- **Averages.** LCR is an average over the preceding 12 months and NSFR over the preceding four quarter-ends. A sudden change appears slowly.
+- **A method change.** HSBC enhanced its liquidity consolidation process in the second quarter of 2024. Because the ratios are averages, the effect fed in gradually. HSBC puts the effect by June 2025 at about 5% on LCR and 10% on NSFR, and says it was the main reason for the year-on-year rise (Pillar 3 at 30 June 2025, p. 4, note 2). The note does not say whether these are percentages or percentage points.
+- **How this project treats it.** June 2025 onwards is used as the main trend window. This is the project's own judgement: by then, the 12-month averages mostly cover the period after the change. Earlier quarters are shown with a warning.

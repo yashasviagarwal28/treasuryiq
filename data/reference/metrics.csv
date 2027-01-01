@@ -1,0 +1,17 @@
+metric_id,name,category,kind,averaging,definition
+hqla,High-quality liquid assets,liquidity,amount,average of the preceding 12 months,Cash and securities that can be turned into cash quickly in a stress with little loss of value.
+cash_outflows,Total weighted cash outflows,liquidity,amount,average of the preceding 12 months,Cash expected to leave over a 30-day stress after regulatory run-off rates are applied.
+cash_inflows,Total weighted cash inflows,liquidity,amount,average of the preceding 12 months,Cash expected to arrive over the same 30 days after regulatory inflow rates are applied.
+net_outflows,Total net cash outflows,liquidity,amount,average of the preceding 12 months,Weighted outflows minus weighted inflows. Denominator of the LCR.
+lcr,Liquidity coverage ratio,liquidity,ratio,average of the preceding 12 months,HQLA divided by net cash outflows over a 30-day stress.
+available_stable_funding,Available stable funding,funding,amount,average of the preceding four quarter-ends,Funding weighted by how likely it is to stay for a year.
+required_stable_funding,Required stable funding,funding,amount,average of the preceding four quarter-ends,Assets and commitments weighted by how much long-term funding they need.
+nsfr,Net stable funding ratio,funding,ratio,average of the preceding four quarter-ends,Available stable funding divided by required stable funding.
+cet1_capital,Common Equity Tier 1 capital,capital,amount,point in time,"Highest-quality capital: mainly ordinary shares and retained earnings, less deductions."
+tier1_capital,Tier 1 capital,capital,amount,point in time,CET1 plus Additional Tier 1 instruments.
+total_capital,Total regulatory capital,capital,amount,point in time,Tier 1 plus Tier 2 capital.
+rwa,Risk-weighted assets,capital,amount,point in time,Exposures scaled by their regulatory risk weight.
+cet1_ratio,CET1 ratio,capital,ratio,point in time,CET1 capital divided by risk-weighted assets.
+tier1_ratio,Tier 1 ratio,capital,ratio,point in time,Tier 1 capital divided by risk-weighted assets.
+total_capital_ratio,Total capital ratio,capital,ratio,point in time,Total capital divided by risk-weighted assets.
+leverage_ratio,Leverage ratio (excluding claims on central banks),capital,ratio,point in time,Tier 1 capital divided by total exposure with no risk weighting.

@@ -1,0 +1,5 @@
+source_id,raw_file,title,publisher,page,table_ref,currency,amount_unit,url,accessed_on
+interim_2026_group,interim_group_2026h1.csv,Interim Report 2026 on Form 6-K,HSBC Holdings plc,see page column,see table_ref column,USD,see unit column,https://www.hsbc.com/-/files/hsbc/investors/hsbc-results/2026/interim/pdfs/hsbc-holdings-plc/260804-form-6k-group-interim-report-2026.pdf,2027-01-01
+interim_2026_entity,interim_entity_liquidity_2026h1.csv,Interim Report 2026 on Form 6-K,HSBC Holdings plc,73,Operating entities' liquidity,USD,usd_bn,https://www.hsbc.com/-/files/hsbc/investors/hsbc-results/2026/interim/pdfs/hsbc-holdings-plc/260804-form-6k-group-interim-report-2026.pdf,2027-01-01
+pillar3_2026q2,pillar3_km1_2026q2.csv,Pillar 3 Disclosures at 30 June 2026,HSBC Holdings plc,4,Table 1: Key metrics (KM1),USD,usd_bn,https://vpr.hkma.gov.hk/statics/assets/doc/100002/lac_qtrhc/lac_qtrhc_0626_pt01_eng.pdf,2027-01-01
+pillar3_2025q2,pillar3_km1_2025q2.csv,Pillar 3 Disclosures at 30 June 2025,HSBC Holdings plc,4,Table 1: Key metrics (KM1/IFRS9-FL),USD,usd_bn,https://vpr.hkma.gov.hk/statics/assets/doc/100002/lac_qtrhc/lac_qtrhc_0625_pt01_eng.pdf,2027-01-01
