@@ -188,3 +188,75 @@ def entity_change(entities: pd.DataFrame) -> go.Figure:
         legend={"orientation": "h", "x": 0, "y": 1.02, "yanchor": "bottom"},
     )
     return figure
+
+
+def scenario_lcr(results: pd.DataFrame) -> go.Figure:
+    """Stressed LCR for each scenario, against the usual 100% minimum."""
+    # The row with no shock is the starting point, not a scenario, so it is not counted.
+    shocked = results[(results["outflow_increase_pct"] > 0) | (results["hqla_reduction_pct"] > 0)]
+    below = int((~shocked["above_minimum"]).sum())
+    figure = _base(
+        f"LCR falls below 100% in {below} of {len(shocked)} hypothetical scenarios",
+        "Hypothetical Group LCR, %. Invented shocks, not a forecast",
+        height=440,
+    )
+    ordered = results.iloc[::-1]
+    figure.add_bar(
+        x=ordered["lcr"],
+        y=ordered["scenario"],
+        orientation="h",
+        width=0.45,
+        marker={
+            "color": [BLUE if above else RED for above in ordered["above_minimum"]],
+            "cornerradius": 4,
+        },
+        text=[f"{value:.1f}%" for value in ordered["lcr"]],
+        textposition="outside",
+        textfont={"color": TEXT},
+        customdata=ordered[["outflow_increase_pct", "hqla_reduction_pct", "surplus"]],
+        hovertemplate=(
+            "<b>%{y}</b><br>LCR %{x:.1f}%<br>Net outflows +%{customdata[0]:.0f}%"
+            "<br>Liquid assets -%{customdata[1]:.0f}%"
+            "<br>Surplus US$%{customdata[2]:,.1f}bn<extra></extra>"
+        ),
+    )
+    figure.add_vline(
+        x=100,
+        line={"color": MUTED, "width": 1.5, "dash": "6px,4px"},
+        annotation_text="Usual minimum 100%",
+        annotation_position="top",
+        annotation_font={"size": 12, "color": MUTED},
+    )
+    figure.update_xaxes(range=[0, 155], ticksuffix="%", showgrid=True, gridcolor=GRID)
+    figure.update_yaxes(showgrid=False, tickfont={"color": TEXT})
+    figure.update_layout(margin={"l": 190, "r": 30, "t": 110})
+    return figure
+
+
+def sensitivity_heatmap(grid: pd.DataFrame) -> go.Figure:
+    """LCR for every pair of shocks. Blue is above 100%, red is below."""
+    figure = _base(
+        "How much extra stress the buffer could absorb",
+        "Hypothetical Group LCR, %. Red is below 100%",
+        height=460,
+    )
+    reach = (grid - 100).abs().max().max()
+    figure.add_heatmap(
+        z=grid,
+        x=[f"+{value:g}%" for value in grid.columns],
+        y=[f"-{value:g}%" if value else "0%" for value in grid.index],
+        zmin=100 - reach,
+        zmax=100 + reach,
+        colorscale=[[0, RED], [0.5, "#efefef"], [1, BLUE]],
+        showscale=False,
+        xgap=2,
+        ygap=2,
+        # One decimal place, so that 99.6 is never shown as 100.
+        texttemplate="%{z:.1f}",
+        textfont={"size": 13},
+        hovertemplate="Net outflows %{x}<br>Liquid assets %{y}<br>LCR %{z:.1f}%<extra></extra>",
+    )
+    figure.update_xaxes(title="Increase in net outflows", type="category")
+    figure.update_yaxes(title="Change in liquid assets", type="category", autorange="reversed")
+    figure.update_layout(margin={"l": 90, "r": 30, "b": 60})
+    return figure

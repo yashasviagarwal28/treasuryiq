@@ -13,36 +13,10 @@ from treasuryiq.analytics import (
 )
 from treasuryiq.charts import buffer_and_need, entity_change, lcr_drivers, ratio_trend
 from treasuryiq.database import connect_read_only
+from treasuryiq.html_page import write_page
 from treasuryiq.source_data import PROJECT_ROOT
 
 OUTPUT = PROJECT_ROOT / "reports" / "history.html"
-
-PAGE = """<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TreasuryIQ: historical analysis</title>
-<style>
-body {{ font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto;
-       padding: 0 1rem; color: #191919; }}
-p {{ color: #666; line-height: 1.5; }}
-.scroll {{ overflow-x: auto; }}
-table {{ border-collapse: collapse; font-size: 13px; }}
-th, td {{ padding: 6px 10px; border-bottom: 1px solid #e6e6e6; text-align: right; }}
-</style>
-</head>
-<body>
-<h1>Historical analysis</h1>
-<p>Published HSBC figures only. Student project, not affiliated with HSBC.</p>
-{charts}
-<h2>Group figures</h2>
-<div class="scroll">{group}</div>
-<h2>Operating entities</h2>
-<div class="scroll">{entities}</div>
-</body>
-</html>
-"""
 
 
 def main() -> None:
@@ -80,20 +54,16 @@ def main() -> None:
         lcr_drivers(effects, start, end),
         entity_change(entities),
     ]
-    charts = "\n".join(
-        # Plotly's script is embedded once, so the page works offline.
-        figure.to_html(
-            full_html=False, include_plotlyjs=index == 0, config={"displayModeBar": False}
-        )
-        for index, figure in enumerate(figures)
+    write_page(
+        OUTPUT,
+        title="Historical analysis",
+        intro="Published HSBC figures only. Student project, not affiliated with HSBC.",
+        figures=figures,
+        tables={
+            "Group figures": (history.drop(columns="comparable").T, "{:,.1f}"),
+            "Operating entities": (entities, "{:.0f}"),
+        },
     )
-    OUTPUT.parent.mkdir(exist_ok=True)
-    page = PAGE.format(
-        charts=charts,
-        group=history.drop(columns="comparable").T.to_html(float_format="{:,.1f}".format),
-        entities=entities.to_html(float_format="{:.0f}".format),
-    )
-    OUTPUT.write_text(page, encoding="utf-8")
     print(f"\nCharts: {OUTPUT}")
 
 

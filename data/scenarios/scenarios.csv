@@ -1,0 +1,7 @@
+scenario_id,name,outflow_increase_pct,hqla_reduction_pct,description
+baseline,No extra stress,0,0,The published figures with nothing changed.
+repeat_year,Another year like the last,10,0,Net outflows rise by about as much as they did from June 2025 to June 2026 and the buffer does not grow.
+market_shock,Market shock,0,20,Bond prices fall or assets stop qualifying so the buffer shrinks. Outflows are unchanged.
+mild,Mild combined,10,5,Somewhat more cash leaves and the buffer loses a little value.
+moderate,Moderate combined,20,10,Twice the mild case.
+severe,Severe combined,30,15,Three times the mild case.

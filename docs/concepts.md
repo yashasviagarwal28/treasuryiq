@@ -82,6 +82,56 @@ This is arithmetic, not cause. It shows which figure moved the ratio, not why th
 
 **Points and percent.** A fall from 140% to 134% is 6 percentage **points**. It is also a 4.3 **percent** fall. The project always reports ratio changes in points.
 
+## Stress testing
+
+**Question it answers:** how much worse could things get before the buffer is no longer enough?
+
+**Everyday version:** you have $670 saved and $500 of bills. What if the bills were 20% higher and your savings were worth 10% less? You would have $603 to cover $600. You would just about manage.
+
+```text
+Stressed HQLA         = HQLA x (1 - reduction)
+Stressed net outflows = net outflows x (1 + increase)
+Stressed LCR          = stressed HQLA / stressed net outflows
+```
+
+Each shock stands for something real:
+
+- **Higher net outflows:** more depositors withdraw, companies draw on credit lines, or expected repayments do not arrive.
+- **Lower HQLA:** bond prices fall, or some assets stop counting as high quality.
+
+**Break-even points** turn the question round. Instead of choosing a shock, they find the one that brings LCR to exactly 100%. This is a simple form of reverse stress testing.
+
+```text
+Outflow break-even = HQLA / net outflows - 1        = 33.5%
+HQLA break-even    = 1 - net outflows / HQLA        = 25.1%
+```
+
+The two differ because they are percentages of different amounts. Both describe the same US$179bn surplus.
+
+### How the scenarios were chosen
+
+- **Another year like the last** uses a 10% rise because net outflows rose 10.1% from June 2025 to June 2026.
+- **Mild, moderate and severe** are evenly spaced steps: 10% and 5%, then double, then triple.
+- **Market shock** moves the buffer alone, to show its effect separately.
+
+They are round numbers chosen to be easy to follow. They are not calibrated to any past crisis, and no probability is attached to them.
+
+### Assumptions
+
+1. The starting point is the published 12-month average, not the position on one day.
+2. Each shock applies evenly. All types of deposit and all types of asset are hit by the same percentage.
+3. The two shocks are independent. In a real crisis, one often makes the other worse.
+4. Everything happens at once. There is no day-by-day path.
+5. Nobody reacts. The bank does not borrow, sell other assets, slow lending or use central bank facilities.
+
+### Limitations
+
+- **The LCR already contains a stress.** These are shocks on top of a severe scenario, so the result is not the LCR a bank would report in ordinary times.
+- **Below 100% does not mean failure.** The buffer exists to be used, and regulators allow for that in a real stress. Here, 100% is a reference line.
+- **Entity results are not predictions.** Applying one shock to every entity ignores how different their customers and markets are.
+- **Group results assume the surplus can be used where it is needed.** In practice cash can be trapped in one country, although HSBC's Group figure already removes liquidity that cannot be freely transferred.
+- **This is not a regulatory calculation** and not an official HSBC model.
+
 ## Capital ratios
 
 **Question they answer:** how large a loss could shareholders absorb before depositors are at risk?

@@ -18,7 +18,7 @@ A bank can be profitable and still fail if it runs out of cash. TreasuryIQ uses 
 | 1 | Verified source data, provenance, integrity tests | Done |
 | 2 | ETL pipeline, validation rules, SQLite database | Done |
 | 3 | Historical analytics and charts | Done |
-| 4 | Liquidity stress engine | Planned |
+| 4 | Liquidity stress engine | Done |
 | 5 | Streamlit dashboard | Planned |
 | 6 | Management report | Planned |
 | 7 | Screenshots and public deployment | Planned |
@@ -34,6 +34,23 @@ Group figures, June 2025 to June 2026:
 Between December 2025 and June 2026, LCR fell at 6 of 10 operating entities. All ten stayed above 100%.
 
 This describes what moved, not why. The documents used here do not explain the drivers.
+
+## Hypothetical stress results
+
+Invented shocks applied to the Group position at June 2026. **These are not forecasts.**
+
+| Scenario | Net outflows | Liquid assets | LCR | Surplus (US$bn) |
+|---|---|---|---|---|
+| No extra stress | 0% | 0% | 133.5% | 179.2 |
+| Another year like the last | +10% | 0% | 121.4% | 125.8 |
+| Market shock | 0% | -20% | 106.8% | 36.5 |
+| Mild combined | +10% | -5% | 115.3% | 90.1 |
+| Moderate combined | +20% | -10% | 100.1% | 0.9 |
+| Severe combined | +30% | -15% | 87.3% | -88.2 |
+
+Changing one thing at a time, LCR reaches 100% if net outflows rise 33.5% or liquid assets fall 25.1%.
+
+The published LCR already assumes a 30-day stress, so these shocks come on top of it. Read the [assumptions and limitations](docs/concepts.md#stress-testing) before using the numbers.
 
 ## The data
 
@@ -64,6 +81,7 @@ pytest                                  # run the tests
 python scripts/verify_source_data.py    # print the reconciliation
 python scripts/build_database.py        # validate the data and build the database
 python scripts/analyse_history.py       # print findings, write reports/history.html
+python scripts/run_stress_test.py       # run scenarios, write reports/stress.html
 ```
 
 Then query it:
@@ -87,10 +105,11 @@ Every build runs 12 rules and stores the results in the database.
 
 ```text
 data/raw/         Published tables, transcribed in their original layout
+data/scenarios/   Hypothetical shocks, kept apart from published data
 data/reference/   Sources, metric definitions, entity definitions
 docs/             Concepts, architecture, data dictionary
 scripts/          Command-line entry points
-src/treasuryiq/   Python package: extract, validate, load, analyse, chart
+src/treasuryiq/   Python package: extract, validate, load, analyse, stress, chart
 tests/            Automated tests
 ```
 
@@ -100,6 +119,7 @@ tests/            Automated tests
 - HSBC attributes the rise in both ratios between June 2024 and June 2025 mainly to a change in its consolidation process. See [Comparability](docs/concepts.md#comparability).
 - Entity figures are printed in whole US$ billions, so small entities carry large rounding error.
 - Entity NSFR and the leverage ratio are recorded without their components, so they cannot be recomputed here.
+- The stress engine is deliberately simple. It has two shocks, no management response and no timing.
 
 ## License
 

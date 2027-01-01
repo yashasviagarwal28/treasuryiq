@@ -18,7 +18,7 @@ flowchart LR
     G --> I
 ```
 
-Built so far: everything up to historical analytics. The rest is planned.
+Built so far: everything up to the stress engine. The rest is planned.
 
 ## Design decisions
 
@@ -27,12 +27,13 @@ Built so far: everything up to historical analytics. The rest is planned.
 | Transcribe tables into CSV rather than parse the PDF | There are four small tables. A CSV in the published layout is easy to check by eye | Each new report needs manual entry |
 | Keep raw files in their published layout | A reviewer can compare them with the PDF line by line | Code must reshape them |
 | Derive the allowed error from rounding | A fixed tolerance would be too loose for the Group or too strict for small entities | Slightly more code than one constant |
-| Store facts and scenarios separately | Hypothetical numbers must never be mistaken for published ones | One more table |
+| Keep scenarios in their own CSV and out of the database | Hypothetical numbers must never be mistaken for published ones | Results are recalculated each time, which is instant |
 | Two severities of data check | A missing value is a mistake. Two reports disagreeing may be a genuine restatement, so a person should decide | Someone must read the warnings |
 | Keep both values when two reports print the same figure, and choose in a view | Nothing is lost, and the choice is visible in SQL | Queries must use the view, not the table |
 | Build in a temporary file, then swap it in | A failed build cannot damage the working database | None at this size |
 | Readers open the database read-only | The dashboard cannot change published figures | None |
 | Keep calculations in `analytics.py` and drawing in `charts.py` | Each can be tested alone, and the dashboard and report can share both | Two files to follow |
 | Test that chart titles are true | Titles state findings, which new data could make false | Titles need review each period |
+| Scenarios are data, not code | Anyone can add one without touching the engine, and every shock is validated when loaded | None |
 | SQLite | No server, one file, ordinary SQL | Not suited to many simultaneous writers |
 | Rebuild the database from CSV each time | The CSV files stay the only source of truth | None at this size |
