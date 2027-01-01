@@ -23,7 +23,7 @@
 | File | One row is | Columns |
 |---|---|---|
 | `metrics.csv` | A metric | `metric_id`, `name`, `category`, `kind` (amount or ratio), `averaging`, `definition` |
-| `entities.csv` | A reporting entity | `entity_id`, `name`, `level` (group or entity), `lcr_basis`, `nsfr_basis`, `scope_note` |
+| `entities.csv` | A reporting entity | `entity_id`, `name` (legal name), `short_name` (used in charts), `level` (group or entity), `lcr_basis`, `nsfr_basis`, `scope_note` |
 | `sources.csv` | A raw file | `source_id`, `raw_file`, `title`, `publisher`, `page`, `table_ref`, `currency`, `amount_unit`, `url`, `accessed_on`, `priority` (1 wins when two reports print the same figure) |
 
 ## `data/scenarios/scenarios.csv`

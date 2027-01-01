@@ -1,0 +1,18 @@
+[theme]
+base = "light"
+primaryColor = "#257de0"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f5f6f8"
+textColor = "#191919"
+
+[server]
+# The app accepts no files, so uploads are kept to the smallest allowed size.
+maxUploadSize = 1
+
+[client]
+# Visitors see a short message if something fails. Details go to the server log.
+showErrorDetails = "none"
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

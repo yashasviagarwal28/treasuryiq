@@ -12,14 +12,14 @@ TEXT = "#191919"
 MUTED = "#666666"
 GRID = "#e6e6e6"
 SURFACE = "#ffffff"
-LONG_NAME = "The Hongkong and Shanghai Banking Corporation Limited"
-SHORT_NAME = "Hongkong & Shanghai Banking"
 FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
 
 
 def _base(title: str, subtitle: str, height: int = 420) -> go.Figure:
     figure = go.Figure()
     figure.update_layout(
+        # Kept as plain text so the dashboard can show the title outside the chart.
+        meta={"title": title, "subtitle": subtitle},
         title={
             "text": f"<b>{title}</b><br><span style='font-size:13px;color:{MUTED}'>"
             f"{subtitle}</span>",
@@ -123,8 +123,9 @@ def lcr_drivers(effects: pd.Series, start: str, end: str) -> go.Figure:
     """What pushed the LCR up or down, in percentage points."""
     first, last = _quarters(pd.Index([start, end]))
     total = effects.sum()
+    largest = effects.abs().idxmax()
     figure = _base(
-        "Higher cash outflows outweighed everything else",
+        f"{largest} had the largest effect on LCR",
         f"Effect on Group LCR, {first} to {last}, percentage points (total {total:+.1f})",
         height=320,
     )
@@ -141,7 +142,7 @@ def lcr_drivers(effects: pd.Series, start: str, end: str) -> go.Figure:
         cliponaxis=False,
         hovertemplate="%{y}: %{x:+.1f} points<extra></extra>",
     )
-    reach = effects.abs().max() * 1.2
+    reach = effects.abs().max() * 1.45
     figure.update_xaxes(
         range=[-reach, reach], zeroline=True, zerolinecolor=MUTED, showticklabels=False
     )
@@ -160,7 +161,7 @@ def entity_change(entities: pd.DataFrame) -> go.Figure:
         height=520,
     )
     ordered = entities.iloc[::-1]
-    names = [name.replace(LONG_NAME, SHORT_NAME) for name in ordered.index]
+    names = list(ordered.index)
     for name, before, after in zip(names, ordered["lcr_start"], ordered["lcr_end"], strict=True):
         figure.add_scatter(
             x=[before, after],
@@ -181,10 +182,10 @@ def entity_change(entities: pd.DataFrame) -> go.Figure:
             showlegend=True,
         )
     figure.update_xaxes(range=[90, 340], ticksuffix="%", showgrid=True, gridcolor=GRID)
-    figure.update_yaxes(showgrid=False, tickfont={"color": TEXT})
+    figure.update_yaxes(showgrid=False, tickfont={"color": TEXT}, automargin=True)
     figure.update_layout(
         showlegend=True,
-        margin={"l": 250, "r": 30, "t": 110},
+        margin={"l": 10, "r": 30, "t": 110},
         legend={"orientation": "h", "x": 0, "y": 1.02, "yanchor": "bottom"},
     )
     return figure
@@ -259,4 +260,53 @@ def sensitivity_heatmap(grid: pd.DataFrame) -> go.Figure:
     figure.update_xaxes(title="Increase in net outflows", type="category")
     figure.update_yaxes(title="Change in liquid assets", type="category", autorange="reversed")
     figure.update_layout(margin={"l": 90, "r": 30, "b": 60})
+    return figure
+
+
+def sensitivity_line(curve: pd.Series, outflow_increase: float, hqla_reduction: float) -> go.Figure:
+    """LCR as outflows rise, with liquid assets held at the chosen reduction."""
+    current = curve.loc[outflow_increase]
+    figure = _base(
+        "How LCR responds as net outflows rise",
+        f"Hypothetical Group LCR, %, with liquid assets {hqla_reduction:g}% lower",
+        height=380,
+    )
+    figure.add_hline(
+        y=100,
+        line={"color": MUTED, "width": 1.5, "dash": "6px,4px"},
+        annotation_text="Usual minimum 100%",
+        annotation_position="top right",
+        annotation_font={"size": 12, "color": MUTED},
+    )
+    figure.add_scatter(
+        x=curve.index,
+        y=curve,
+        mode="lines",
+        line={"color": BLUE, "width": 2},
+        hovertemplate="Net outflows +%{x:.0f}%<br>LCR %{y:.1f}%<extra></extra>",
+    )
+    figure.add_scatter(
+        x=[outflow_increase],
+        y=[current],
+        mode="markers",
+        marker={
+            "size": 14,
+            "color": BLUE if current >= 100 else RED,
+            "line": {"color": SURFACE, "width": 2},
+        },
+        hovertemplate="Your scenario<br>LCR %{y:.1f}%<extra></extra>",
+    )
+    figure.add_annotation(
+        x=outflow_increase,
+        y=current,
+        text=f"<b>Your scenario</b> {current:.1f}%",
+        showarrow=False,
+        xanchor="left",
+        xshift=12,
+        yshift=14,
+        font={"color": TEXT},
+    )
+    figure.update_xaxes(title="Increase in net outflows", ticksuffix="%")
+    figure.update_yaxes(ticksuffix="%")
+    figure.update_layout(margin={"r": 30})
     return figure

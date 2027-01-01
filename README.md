@@ -19,7 +19,7 @@ A bank can be profitable and still fail if it runs out of cash. TreasuryIQ uses 
 | 2 | ETL pipeline, validation rules, SQLite database | Done |
 | 3 | Historical analytics and charts | Done |
 | 4 | Liquidity stress engine | Done |
-| 5 | Streamlit dashboard | Planned |
+| 5 | Streamlit dashboard | Done |
 | 6 | Management report | Planned |
 | 7 | Screenshots and public deployment | Planned |
 
@@ -68,6 +68,16 @@ The figures were transcribed from the published tables, then tested:
 - Net outflows are checked against outflows minus inflows.
 - The Interim Report is compared with Pillar 3, and the two Pillar 3 reports are compared on the quarter they share.
 
+## Dashboard
+
+| Tab | What it answers |
+|---|---|
+| Overview | How have the key figures changed between any two quarters, and what moved LCR? |
+| Trends | What is the direction over nine quarters? |
+| Stress test | What happens to LCR if more cash leaves and the buffer shrinks? |
+| Entities | How do 10 operating entities compare? |
+| Data and method | Did the data pass its checks, and where was each figure published? |
+
 ## Run it
 
 Requires Python 3.11 or later.
@@ -84,7 +94,13 @@ python scripts/analyse_history.py       # print findings, write reports/history.
 python scripts/run_stress_test.py       # run scenarios, write reports/stress.html
 ```
 
-Then query it:
+Open the dashboard:
+
+```bash
+streamlit run streamlit_app.py
+```
+
+Or query the database directly:
 
 ```bash
 sqlite3 -readonly data/treasuryiq.db "
@@ -104,6 +120,8 @@ Every build runs 12 rules and stores the results in the database.
 ## Layout
 
 ```text
+streamlit_app.py  Dashboard
+.streamlit/       Dashboard theme and security settings
 data/raw/         Published tables, transcribed in their original layout
 data/scenarios/   Hypothetical shocks, kept apart from published data
 data/reference/   Sources, metric definitions, entity definitions

@@ -22,6 +22,7 @@ CREATE TABLE metrics (
 CREATE TABLE entities (
     entity_id  TEXT PRIMARY KEY,
     name       TEXT NOT NULL,
+    short_name TEXT NOT NULL UNIQUE,  -- for charts, where the legal name will not fit
     level      TEXT NOT NULL CHECK (level IN ('group', 'entity')),
     lcr_basis  TEXT NOT NULL,
     nsfr_basis TEXT NOT NULL,

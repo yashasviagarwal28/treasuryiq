@@ -1,12 +1,12 @@
-entity_id,name,level,lcr_basis,nsfr_basis,scope_note
-group,HSBC Holdings plc (consolidated),group,PRA,PRA,Consolidated Group. HQLA is after the adjustment for liquidity that cannot be freely transferred between entities.
-hsbc_uk,HSBC UK Bank plc (ring-fenced bank),entity,local,PRA,UK liquidity group of four legal entities managed as one operating entity.
-hsbc_bank_plc,HSBC Bank plc (non-ring-fenced bank),entity,local,PRA,Includes overseas branches and consolidated special purpose entities.
-hbap_hk_branch,The Hongkong and Shanghai Banking Corporation Limited - Hong Kong branch,entity,local,PRA,Stand-alone operating entity for liquidity. Not the whole Asia-Pacific subsidiary.
-hsbc_singapore,HSBC Singapore,entity,local,PRA,Combines HSBC Bank (Singapore) Limited and the Singapore branch of The Hongkong and Shanghai Banking Corporation Limited.
-hang_seng,Hang Seng Bank,entity,local,PRA,
-hsbc_china,HSBC Bank China,entity,local,PRA,
-hsbc_usa,HSBC Bank USA,entity,local,PRA,
-hsbc_ce,HSBC Continental Europe,entity,local,PRA,
-hbme_uae,HSBC Bank Middle East Ltd - UAE branch,entity,PRA,PRA,LCR is on a PRA basis rather than the local basis used for the other entities.
-hsbc_mexico,HSBC Bank Mexico,entity,local,PRA,
+entity_id,name,short_name,level,lcr_basis,nsfr_basis,scope_note
+group,HSBC Holdings plc (consolidated),HSBC Group,group,PRA,PRA,Consolidated Group. HQLA is after the adjustment for liquidity that cannot be freely transferred between entities.
+hsbc_uk,HSBC UK Bank plc (ring-fenced bank),HSBC UK,entity,local,PRA,UK liquidity group of four legal entities managed as one operating entity.
+hsbc_bank_plc,HSBC Bank plc (non-ring-fenced bank),HSBC Bank plc,entity,local,PRA,Includes overseas branches and consolidated special purpose entities.
+hbap_hk_branch,The Hongkong and Shanghai Banking Corporation Limited - Hong Kong branch,Hong Kong branch,entity,local,PRA,Stand-alone operating entity for liquidity. Not the whole Asia-Pacific subsidiary.
+hsbc_singapore,HSBC Singapore,HSBC Singapore,entity,local,PRA,Combines HSBC Bank (Singapore) Limited and the Singapore branch of The Hongkong and Shanghai Banking Corporation Limited.
+hang_seng,Hang Seng Bank,Hang Seng Bank,entity,local,PRA,
+hsbc_china,HSBC Bank China,HSBC China,entity,local,PRA,
+hsbc_usa,HSBC Bank USA,HSBC USA,entity,local,PRA,
+hsbc_ce,HSBC Continental Europe,Continental Europe,entity,local,PRA,
+hbme_uae,HSBC Bank Middle East Ltd - UAE branch,UAE branch,entity,PRA,PRA,LCR is on a PRA basis rather than the local basis used for the other entities.
+hsbc_mexico,HSBC Bank Mexico,HSBC Mexico,entity,local,PRA,

@@ -38,5 +38,7 @@ def test_chart_titles_are_true(history, entities):
     assert after["hqla"] > before["hqla"]
     assert after["net_outflows"] / before["net_outflows"] > after["hqla"] / before["hqla"]
     effects = explain_lcr(history, START, END)
-    assert effects["Cash outflows"] + effects.drop("Cash outflows").sum() < 0
+    assert (
+        "Cash outflows had the largest effect" in lcr_drivers(effects, START, END).layout.title.text
+    )
     assert "fell at 6 of 10" in entity_change(entities).layout.title.text

@@ -17,7 +17,15 @@ SCHEMA_PATH = Path(__file__).with_name("schema.sql")
 TABLE_COLUMNS = {
     "sources": ["source_id", "raw_file", "title", "publisher", "url", "accessed_on", "priority"],
     "metrics": ["metric_id", "name", "category", "kind", "averaging", "definition"],
-    "entities": ["entity_id", "name", "level", "lcr_basis", "nsfr_basis", "scope_note"],
+    "entities": [
+        "entity_id",
+        "name",
+        "short_name",
+        "level",
+        "lcr_basis",
+        "nsfr_basis",
+        "scope_note",
+    ],
     "observations": [
         "entity_id",
         "metric_id",

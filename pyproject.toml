@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "treasuryiq"
-version = "0.4.0"
+version = "0.5.0"
 description = "Bank treasury liquidity analytics built on public disclosures"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 authors = [{ name = "Yashasvi Agarwal" }]
-dependencies = ["pandas>=2.2,<4", "plotly>=6,<8"]
+dependencies = ["pandas>=2.2,<4", "plotly>=6,<8", "streamlit>=1.50,<2"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "ruff>=0.6,<1"]

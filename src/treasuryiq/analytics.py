@@ -46,7 +46,7 @@ def load_entity_changes(connection: sqlite3.Connection) -> pd.DataFrame:
     """Return each entity's first and latest LCR and NSFR, largest LCR fall first."""
     rows = pd.read_sql_query(
         """
-        SELECT e.name, o.reporting_date, o.metric_id, o.value
+        SELECT e.short_name, e.name AS legal_name, o.reporting_date, o.metric_id, o.value
         FROM current_observations AS o
         JOIN entities AS e USING (entity_id)
         WHERE e.level = 'entity' AND o.metric_id IN ('lcr', 'nsfr')
@@ -54,7 +54,7 @@ def load_entity_changes(connection: sqlite3.Connection) -> pd.DataFrame:
         connection,
     )
     first, last = rows["reporting_date"].min(), rows["reporting_date"].max()
-    wide = rows.pivot(index="name", columns=["metric_id", "reporting_date"], values="value")
+    wide = rows.pivot(index="short_name", columns=["metric_id", "reporting_date"], values="value")
     table = pd.DataFrame(
         {
             f"{metric}_{label}": wide[(metric, date)]
@@ -64,6 +64,7 @@ def load_entity_changes(connection: sqlite3.Connection) -> pd.DataFrame:
     )
     for metric in ("lcr", "nsfr"):
         table[f"{metric}_change"] = table[f"{metric}_end"] - table[f"{metric}_start"]
+    table["legal_name"] = rows.groupby("short_name")["legal_name"].first()
     table.attrs = {"start": first, "end": last}
     return table.sort_values("lcr_change")
 

@@ -18,7 +18,7 @@ flowchart LR
     G --> I
 ```
 
-Built so far: everything up to the stress engine. The rest is planned.
+Built so far: everything up to the dashboard. The rest is planned.
 
 ## Design decisions
 
@@ -35,5 +35,8 @@ Built so far: everything up to the stress engine. The rest is planned.
 | Keep calculations in `analytics.py` and drawing in `charts.py` | Each can be tested alone, and the dashboard and report can share both | Two files to follow |
 | Test that chart titles are true | Titles state findings, which new data could make false | Titles need review each period |
 | Scenarios are data, not code | Anyone can add one without touching the engine, and every shock is validated when loaded | None |
+| The dashboard only arranges the page | Every number comes from the tested package, so the app and the scripts cannot disagree | None |
+| Rebuild the database when the app starts | A deployed app always matches the CSV files in the repository | Start-up takes about a second longer |
+| No text boxes or file uploads | Visitors can only use menus and sliders with fixed limits, which leaves little to attack | Less flexible |
 | SQLite | No server, one file, ordinary SQL | Not suited to many simultaneous writers |
 | Rebuild the database from CSV each time | The CSV files stay the only source of truth | None at this size |
