@@ -14,11 +14,11 @@ flowchart LR
     F --> H[Streamlit dashboard]
     G --> H
     Q --> H
-    F --> I[Management report]
+    F --> I[Executive report PDF]
     G --> I
 ```
 
-Built so far: everything up to the dashboard. The rest is planned.
+Built so far: every box in the diagram.
 
 ## Design decisions
 
@@ -38,5 +38,7 @@ Built so far: everything up to the dashboard. The rest is planned.
 | The dashboard only arranges the page | Every number comes from the tested package, so the app and the scripts cannot disagree | None |
 | Rebuild the database when the app starts | A deployed app always matches the CSV files in the repository | Start-up takes about a second longer |
 | No text boxes or file uploads | Visitors can only use menus and sliders with fixed limits, which leaves little to attack | Less flexible |
+| The report's wording follows the data | "Rose" and "fell" are chosen by the code, so they cannot contradict the numbers | Sentences are less varied |
+| The report PDF is committed | Readers can open it on GitHub without running anything | It must be rebuilt when data changes, which a test enforces |
 | SQLite | No server, one file, ordinary SQL | Not suited to many simultaneous writers |
 | Rebuild the database from CSV each time | The CSV files stay the only source of truth | None at this size |

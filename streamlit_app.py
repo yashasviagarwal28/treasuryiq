@@ -4,6 +4,8 @@ This file only arranges the page. Every number comes from the treasuryiq package
 the dashboard, the scripts and the tests all use the same calculations.
 """
 
+from io import BytesIO
+
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -23,6 +25,7 @@ from treasuryiq.provenance import (
     load_metric_definitions,
     load_quality_checks,
 )
+from treasuryiq.report import build_findings, write_report
 from treasuryiq.stress import (
     Scenario,
     hqla_reduction_to_minimum,
@@ -61,6 +64,14 @@ def load_data() -> dict[str, pd.DataFrame]:
             "figures": load_figures_with_sources(connection),
             "definitions": load_metric_definitions(connection),
         }
+
+
+@st.cache_data(show_spinner=False)
+def report_pdf() -> bytes:
+    data = load_data()
+    stream = BytesIO()
+    write_report(stream, build_findings(data["history"], data["entities"], load_scenarios()))
+    return stream.getvalue()
 
 
 def month(date: str) -> str:
@@ -354,6 +365,13 @@ def main() -> None:
         "Student project, not affiliated with or endorsed by HSBC."
     )
     data = load_data()
+    st.download_button(
+        "Download the two-page report",
+        report_pdf(),
+        file_name="treasuryiq_report.pdf",
+        mime="application/pdf",
+        icon=":material/download:",
+    )
     tabs = st.tabs(["Overview", "Trends", "Stress test", "Entities", "Data and method"])
     with tabs[0]:
         overview(data["history"])

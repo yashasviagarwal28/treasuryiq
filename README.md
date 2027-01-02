@@ -20,7 +20,7 @@ A bank can be profitable and still fail if it runs out of cash. TreasuryIQ uses 
 | 3 | Historical analytics and charts | Done |
 | 4 | Liquidity stress engine | Done |
 | 5 | Streamlit dashboard | Done |
-| 6 | Management report | Planned |
+| 6 | Executive report (PDF) | Done |
 | 7 | Screenshots and public deployment | Planned |
 
 ## Findings so far
@@ -78,6 +78,12 @@ The figures were transcribed from the published tables, then tested:
 | Entities | How do 10 operating entities compare? |
 | Data and method | Did the data pass its checks, and where was each figure published? |
 
+## Executive report
+
+[Read the two-page report (PDF)](reports/executive_report.pdf). It covers the historical findings, hypothetical stress results, possible implications and limitations.
+
+Every number and every "rose" or "fell" is worked out from the data. A test fails if the data changes and the report is not rebuilt.
+
 ## Run it
 
 Requires Python 3.11 or later.
@@ -92,6 +98,7 @@ python scripts/verify_source_data.py    # print the reconciliation
 python scripts/build_database.py        # validate the data and build the database
 python scripts/analyse_history.py       # print findings, write reports/history.html
 python scripts/run_stress_test.py       # run scenarios, write reports/stress.html
+python scripts/build_report.py          # write reports/executive_report.pdf
 ```
 
 Open the dashboard:
@@ -126,8 +133,9 @@ data/raw/         Published tables, transcribed in their original layout
 data/scenarios/   Hypothetical shocks, kept apart from published data
 data/reference/   Sources, metric definitions, entity definitions
 docs/             Concepts, architecture, data dictionary
+reports/          Executive report
 scripts/          Command-line entry points
-src/treasuryiq/   Python package: extract, validate, load, analyse, stress, chart
+src/treasuryiq/   Python package: extract, validate, load, analyse, stress, chart, report
 tests/            Automated tests
 ```
 

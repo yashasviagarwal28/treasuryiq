@@ -72,3 +72,7 @@ def test_page_says_it_is_hypothetical_and_not_affiliated(app):
 
 def test_all_quality_rules_are_reported(app):
     assert metrics(app)["Data quality rules passed"] == "12 of 12"
+
+
+def test_report_can_be_downloaded(app):
+    assert app.get("download_button")[0].proto.label == "Download the two-page report"
